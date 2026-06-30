@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Feodosii Shapovalov — Portfolio
 
-## Getting Started
+Personal portfolio site for Feodosii Shapovalov, a Front End Developer. Built as a single-page dark-themed site with a glassmorphic design, plus an AI chat widget that answers questions about my background as if it were me.
 
-First, run the development server:
+## Tech stack
+
+- [Next.js](https://nextjs.org) 16 (App Router, Turbopack)
+- React 19 + TypeScript
+- Plain CSS (no Tailwind) — custom dark/glassmorphic theme in `app/globals.css`
+- [lucide-react](https://lucide.dev) for icons
+- [OpenRouter](https://openrouter.ai) for the "Digital Twin" chat feature
+
+## Features
+
+- Responsive one-page layout: Hero, About, Experience, Portfolio, Contact
+- "Digital Twin" chat widget — a floating chat that answers visitor questions about my skills, experience, and availability using an LLM via OpenRouter
+- Downloadable résumé (PDF)
+
+## Getting started
+
+Requirements: Node.js 18+ and npm.
+
+```bash
+git clone https://github.com/Feodosij/portfolio-nextjs.git
+cd portfolio-nextjs
+npm install
+```
+
+Create a `.env` file in the project root with your OpenRouter API key (needed for the chat widget):
+
+```
+OPENROUTER_API_KEY=your_key_here
+```
+
+Then start the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the local dev server |
+| `npm run build` | Production build |
+| `npm run start` | Run the production build locally |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  page.tsx              # the single-page layout (all sections)
+  layout.tsx             # global header, footer, fonts, metadata
+  globals.css            # design system + all styling
+  api/chat/route.ts      # server route that proxies chat messages to OpenRouter
+  components/
+    DigitalTwinChat.tsx  # the floating chat widget
+public/                  # static assets (résumé PDF, favicon)
+```
