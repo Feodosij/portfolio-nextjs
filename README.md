@@ -1,6 +1,6 @@
-# Feodosii Shapovalov — Portfolio
+# Portfolio
 
-Personal portfolio site for Feodosii Shapovalov, a Front End Developer. Built as a single-page dark-themed site with a glassmorphic design, plus an AI chat widget that answers questions about my background as if it were me.
+Personal portfolio site for a Front End Developer. Built as a single-page dark-themed site with a glassmorphic design, plus an AI chat widget that answers questions about my background as if it were me.
 
 ## Tech stack
 
